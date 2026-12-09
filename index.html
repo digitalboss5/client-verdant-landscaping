@@ -40,7 +40,7 @@ nav.scrolled .nav-logo,nav.scrolled .nav-menu a,nav.scrolled .nav-cta{color:#fff
 nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 
 /* ── STORY ── */
-#story{position:relative;height:300vh}
+#story{position:relative;height:200vh}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#cfd5d0}
 .cam{position:absolute;inset:-9% -3% -3%;will-change:transform;z-index:1}
 .cam canvas,.cam .plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -68,7 +68,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .hero-actions{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .hero-btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);padding:14px 28px;border-radius:6px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:transform .2s,box-shadow .2s}
 .hero-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(198,243,92,.4)}
-.hero-tel{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink2);opacity:.8;transition:opacity .2s}
+.hero-tel{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink2);opacity:1;transition:opacity .2s}
 .hero-tel:hover{opacity:1}
 .hero-proof{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .hero-proof-stars{color:var(--ink2);font-size:14px;letter-spacing:2px}
@@ -77,11 +77,11 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 /* ── HUD ── */
 .hud{position:absolute;left:62%;top:68%}
 .hud-cross{position:absolute;left:-44px;top:4px;width:22px;height:22px}
-.hud-cross::before,.hud-cross::after{content:'';position:absolute;background:#fff;border-radius:1px}
+.hud-cross::before,.hud-cross::after{content:'';position:absolute;background:var(--ink2);border-radius:1px}
 .hud-cross::before{width:1px;height:22px;left:50%}
 .hud-cross::after{width:22px;height:1px;top:50%}
-.hud pre{font-family:var(--mono);font-size:12px;letter-spacing:.12em;line-height:1.65;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);margin-top:12px}
-.hud-frame{padding:8px 10px;border:1px solid rgba(255,255,255,.55)}
+.hud pre{font-family:var(--mono);font-size:12px;letter-spacing:.12em;line-height:1.65;color:var(--ink);text-shadow:none;margin-top:12px}
+.hud-frame{padding:8px 10px;border:1px solid rgba(15,35,24,.18);background:rgba(245,247,244,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:6px}
 
 /* ── CAPTION / HINT ── */
 .caption{position:absolute;left:34px;bottom:34px;padding-left:16px;border-left:2px solid var(--lime);font-family:var(--mono);font-size:12px;line-height:1.75;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2)}
@@ -197,7 +197,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .test-card:hover{box-shadow:0 8px 28px rgba(15,35,24,.07)}
 .test-stars{color:#4a6e10;font-size:18px;margin-bottom:16px;letter-spacing:3px}
 .test-quote{font-size:15.5px;line-height:1.65;color:var(--ink);margin-bottom:20px}
-.test-author{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6a7a6f}
+.test-author{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4a5a4f}
 
 /* ── ABOUT ── */
 .abt-section{background:#f5f7f4;padding:90px 34px}
@@ -459,12 +459,12 @@ EST   Since 2012</pre>
     <!-- L4: Station -->
     <div class="layer" id="l4">
       <div class="cred" id="cred">
-        <div class="cred-tag">✕ Project 07 · Meadowbrook Estate</div>
+        <div class="cred-tag">✕ Project 07 · Cedar Bluff Estate</div>
         <h3>Where science meets<br>the art of the outdoors</h3>
       </div>
       <div class="carbon-card" id="ccard">
         <h4>Project Health<br>Index</h4>
-        <div class="carbon-note">Meadowbrook Estate · 12 months</div>
+        <div class="carbon-note">Cedar Bluff Estate · 12 months</div>
         <div class="carbon-num-row">
           <span class="carbon-big"><span id="cnum">0</span></span>
           <span class="carbon-unit"> / 100</span>
@@ -703,12 +703,12 @@ EST   Since 2012</pre>
     </div>
     <div class="abt-visual reveal reveal-delay-1">
       <div class="abt-tile abt-tile-tall">
-        <video autoplay muted loop playsinline>
+        <video autoplay muted loop playsinline preload="none">
           <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_084140_0b1278a9-189f-4d9e-9a36-00f6a21e4788.mp4" type="video/mp4">
         </video>
       </div>
       <div class="abt-tile">
-        <video autoplay muted loop playsinline>
+        <video autoplay muted loop playsinline preload="none">
           <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260330_153826_e9005cf7-a1c7-4c7d-886f-fea22d644a9c.mp4" type="video/mp4">
         </video>
       </div>
@@ -798,7 +798,7 @@ EST   Since 2012</pre>
           <label for="message">Tell us about your project</label>
           <textarea id="message" placeholder="Describe your property, what you're envisioning, and any specific goals..."></textarea>
         </div>
-        <button class="form-submit" type="submit">Send My Request →</button>
+        <button class="form-submit" type="submit">Book My Free Site Walk →</button>
       </form>
       <div class="form-success" id="formSuccess">
         <svg width="48" height="48" fill="none" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#4a6e10" stroke-width="2"/><path d="M14 24l7 7 13-14" stroke="#4a6e10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
