@@ -25,14 +25,14 @@ a{color:inherit;text-decoration:none}
 
 /* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 34px}
-.nav-logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:21px;letter-spacing:-.02em}
+.nav-logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:21px;letter-spacing:-.02em;min-height:44px}
 .nav-logo svg{width:26px;height:26px;flex-shrink:0}
 .nav-menu{display:flex;gap:30px}
 .nav-menu a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:7px;transition:color .2s;min-height:44px;padding:0 4px}
 .nav-menu a::after{content:'';display:inline-block;width:6px;height:6px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .nav-menu a:hover{color:#4a6e10}
 nav.scrolled .nav-menu a:hover{color:var(--lime)}
-.nav-cta{display:flex;justify-content:flex-end;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;flex:none;min-height:44px}
+.nav-cta{display:flex;justify-content:flex-end;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;flex:none;min-height:44px;width:max-content;justify-self:end}
 .nav-arr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--lime);color:var(--ink);border-radius:3px;transition:transform .3s;font-size:14px;line-height:1}
 .nav-cta:hover .nav-arr{transform:translateX(3px)}
 nav.scrolled{background:rgba(15,35,24,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08);transition:background .3s,box-shadow .3s}
@@ -44,13 +44,13 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .nav-ham[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .nav-ham[aria-expanded=true] span:nth-child(2){opacity:0;transform:scaleX(0)}
 .nav-ham[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+:focus-visible{outline:2px solid #0f2318;outline-offset:3px;box-shadow:0 0 0 4px var(--lime)}
 .skip-link{position:absolute;left:-9999px;top:6px;z-index:200;background:var(--lime);color:var(--ink);padding:8px 16px;border-radius:4px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .skip-link:focus{left:6px}
 
 /* ── STORY ── */
 #story{position:relative;height:200vh}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#cfd5d0}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#1a3023}
 .cam{position:absolute;inset:-9% -3% -3%;will-change:transform;z-index:1}
 .cam canvas,.cam .plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #camF{z-index:3}
@@ -180,7 +180,9 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .sol-card-bot h3{font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.05}
 .sol-card-bod{font-size:13.5px;line-height:1.5;max-height:0;overflow:hidden;transition:max-height .6s;margin-top:8px;opacity:.85}
 .sol-card:hover .sol-card-bod,.sol-card:focus .sol-card-bod,.sol-card:focus-within .sol-card-bod{max-height:80px}
-.sol-card:focus{outline:none;box-shadow:0 0 0 3px var(--lime),0 12px 32px rgba(15,35,24,.08)}
+.sol-card-link{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);text-decoration:none;max-height:0;overflow:hidden;transition:max-height .6s;padding:0}
+.sol-card:hover .sol-card-link,.sol-card:focus-within .sol-card-link{max-height:40px}
+.sol-card-link:focus-visible{outline:2px solid #0f2318;outline-offset:2px;box-shadow:0 0 0 4px var(--lime)}
 
 /* ── BELOW-FOLD SHARED ── */
 .sec-wrap{max-width:1200px;margin:0 auto}
@@ -221,7 +223,9 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .abt-copy p{font-size:15.5px;line-height:1.7;color:#3a4e3f;margin-bottom:14px}
 .abt-cta{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:14px 24px;border-radius:6px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:10px;transition:background .2s}
 .abt-cta:hover{background:var(--ink2)}
-.abt-visual{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:460px}
+.abt-visual{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:460px;position:relative}
+.abt-pause{position:absolute;top:10px;right:10px;z-index:10;width:32px;height:32px;border-radius:50%;background:rgba(15,35,24,.72);border:none;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:background .2s}
+.abt-pause:hover{background:rgba(15,35,24,.92)}
 .abt-tile{border-radius:12px;overflow:hidden;position:relative;background:#c8d8c0}
 .abt-tile-tall{grid-row:span 2}
 .abt-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -382,7 +386,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
 <!-- ── SCROLL STORY ── -->
 <section id="story">
   <noscript>
-    <div style="height:100vh;background:#cfd5d0;position:relative;overflow:hidden">
+    <div style="height:100vh;background:#1a3023;position:relative;overflow:hidden">
       <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_031618_8ce6dca1-972d-429d-8d13-bf0691c37848.png&w=2400&q=88"
         style="width:100%;height:100%;object-fit:cover" alt="Lush floating landscape — Verdant Landscaping Cedar Hill">
       <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px">
@@ -569,31 +573,34 @@ EST   Since 2012</pre>
       <p>From the first sketch to the final stone, we design and build landscapes that endure — and evolve beautifully with every season.</p>
     </div>
     <div class="sol-cards">
-      <div class="sol-card reveal" tabindex="0">
+      <div class="sol-card reveal">
         <div class="sol-card-bg" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82');background-position:22% 70%;background-size:260%"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Landscape Design]</span><div class="sol-arr">→</div></div>
         <div class="sol-card-bot">
           <h3>Custom Landscape<br>Design</h3>
           <p class="sol-card-bod">Every project starts with a 3D design plan — built around your property's unique grade, light and flow — before a single shovel breaks ground.</p>
+          <a href="#contact" class="sol-card-link">Book a consultation →</a>
         </div>
       </div>
-      <div class="sol-card reveal reveal-delay-1" tabindex="0">
+      <div class="sol-card reveal reveal-delay-1">
         <div class="sol-card-bg" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025545_b003e5cc-e68f-4fee-b686-c217a5d81eea.png&w=1400&q=82');background-position:50% 50%;background-size:190%"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Hardscaping]</span><div class="sol-arr">→</div></div>
         <div class="sol-card-bot">
           <h3>Patios, Walls<br>&amp; Structures</h3>
           <p class="sol-card-bod">Retaining walls, flagstone patios, pergolas and pathways — built with materials that look better with age and last for decades.</p>
+          <a href="#contact" class="sol-card-link">Book a consultation →</a>
         </div>
       </div>
-      <div class="sol-card reveal reveal-delay-2" tabindex="0">
+      <div class="sol-card reveal reveal-delay-2">
         <div class="sol-card-bg" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82');background-position:62% 30%;background-size:230%"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Lawn &amp; Maintenance]</span><div class="sol-arr">→</div></div>
         <div class="sol-card-bot">
           <h3>Seasonal Lawn<br>Care Programs</h3>
           <p class="sol-card-bod">Weekly cuts, fertilization schedules, seasonal color rotations and year-round health programs — handled so you don't have to think about it.</p>
+          <a href="#contact" class="sol-card-link">Book a consultation →</a>
         </div>
       </div>
     </div>
@@ -741,6 +748,9 @@ EST   Since 2012</pre>
       <a class="abt-cta" href="#contact">Book a Free Site Walk →</a>
     </div>
     <div class="abt-visual reveal reveal-delay-1">
+      <button class="abt-pause" id="abtPause" aria-label="Pause background videos" aria-pressed="false">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>
+      </button>
       <div class="abt-tile abt-tile-tall">
         <video autoplay muted loop playsinline preload="none">
           <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_084140_0b1278a9-189f-4d9e-9a36-00f6a21e4788.mp4" type="video/mp4">
@@ -1025,9 +1035,20 @@ window.addEventListener('mousemove', e => {
 });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
-if (reducedMotion.matches) {
-  document.querySelectorAll('.abt-tile video').forEach(v=>{ v.pause(); });
+const abtVideos = document.querySelectorAll('.abt-tile video');
+const abtPause = document.getElementById('abtPause');
+function setAbtVideosPaused(paused) {
+  abtVideos.forEach(v => { try { paused ? v.pause() : v.play(); } catch(e){} });
+  if (abtPause) {
+    abtPause.setAttribute('aria-pressed', String(paused));
+    abtPause.setAttribute('aria-label', paused ? 'Play background videos' : 'Pause background videos');
+    abtPause.innerHTML = paused
+      ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 10,6 2,11"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>';
+  }
 }
+if (reducedMotion.matches) setAbtVideosPaused(true);
+if (abtPause) abtPause.addEventListener('click', ()=>{ setAbtVideosPaused(abtPause.getAttribute('aria-pressed') !== 'true'); });
 function raf(ts) {
   const rm = reducedMotion.matches;
   const dt = Math.min(ts - lastT, 64);
@@ -1226,16 +1247,26 @@ window.addEventListener('scroll', ()=>{
 /* ── Hamburger ── */
 const navHam = document.getElementById('navHam');
 const navMenu = document.querySelector('.nav-menu');
+const mainEl = document.getElementById('main');
+const footerEl = document.querySelector('footer');
+function openMenu() {
+  navMenu.classList.add('open');
+  navHam.setAttribute('aria-expanded', 'true');
+  navHam.setAttribute('aria-label', 'Close menu');
+  if (mainEl) mainEl.inert = true;
+  if (footerEl) footerEl.inert = true;
+  const firstLink = navMenu.querySelector('a');
+  if (firstLink) firstLink.focus();
+}
 function closeMenu() {
   navMenu.classList.remove('open');
   navHam.setAttribute('aria-expanded', 'false');
   navHam.setAttribute('aria-label', 'Open menu');
+  if (mainEl) mainEl.inert = false;
+  if (footerEl) footerEl.inert = false;
+  navHam.focus();
 }
-navHam.addEventListener('click', ()=>{
-  const open = navMenu.classList.toggle('open');
-  navHam.setAttribute('aria-expanded', open);
-  navHam.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-});
+navHam.addEventListener('click', ()=>{ navMenu.classList.contains('open') ? closeMenu() : openMenu(); });
 navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && navMenu.classList.contains('open')) closeMenu(); });
 
