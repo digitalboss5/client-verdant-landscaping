@@ -414,7 +414,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
     </div>
 
     <!-- Fly-in video (hidden frame cache) -->
-    <video id="push" muted playsinline preload="metadata" crossorigin="anonymous">
+    <video id="push" muted playsinline preload="auto" crossorigin="anonymous">
       <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261106_025717_906b686d-9a9a-4dea-bab4-ae2454f8390e.mp4" type="video/mp4">
     </video>
 
@@ -925,7 +925,7 @@ const FPS = 24;
 const vid = document.getElementById('push');
 const cv  = document.getElementById('cv');
 const ctx = cv.getContext('2d');
-let NF = 0, frames = [], want = 0, shown = -1, busy = false;
+let NF = 0, frames = [], want = 0, shown = -1, busy = false, firstGood = false;
 const grabCv = document.createElement('canvas');
 const grabCtx = grabCv.getContext('2d');
 grabCv.width = 1600; grabCv.height = 900;
@@ -959,7 +959,7 @@ function drawWant() {
     ctx.clearRect(0, 0, cw, ch);
     ctx.drawImage(bm, (cw-dw)/2, (ch-dh)/2, dw, dh);
     bm.close();
-    shown = best; busy = false;
+    shown = best; busy = false; firstGood = true;
     if (best !== want) drawWant();
   }).catch(()=>{ busy = false; });
 }
@@ -974,11 +974,10 @@ function grabFrame(i, q) {
 function initVideo() {
   NF = Math.max(2, Math.round(vid.duration * FPS));
   frames = new Array(NF);
-  grabFrame(0, 0.9);
   if ('requestVideoFrameCallback' in vid) {
     function onFrame(_, meta) {
       const i = Math.min(NF-1, Math.round(meta.mediaTime * FPS));
-      if (i > 0 && !frames[i]) grabFrame(i);
+      if (!frames[i]) grabFrame(i);
       if (!vid.ended) vid.requestVideoFrameCallback(onFrame);
     }
     vid.requestVideoFrameCallback(onFrame);
@@ -1074,7 +1073,7 @@ function raf(ts) {
   if (NF) {
     want = Math.round(vp * (NF-1));
     drawWant();
-    const ho = shown < 0 ? 0 : shown === 0 ? seg(sp, .06, .105) : 1;
+    const ho = !firstGood ? 0 : shown === 0 ? seg(sp, .06, .105) : 1;
     plate.style.opacity = 1 - ho;
     const camT = `translate3d(${-sx*18}px,${-sy*12 + (1-vp)*window.innerHeight*.06}px,0) scale(${1+.02*(1-vp)})`;
     camEl.style.transform = camT;
