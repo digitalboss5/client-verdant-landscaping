@@ -28,11 +28,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-co
 .nav-logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:21px;letter-spacing:-.02em}
 .nav-logo svg{width:26px;height:26px;flex-shrink:0}
 .nav-menu{display:flex;gap:30px}
-.nav-menu a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:7px;transition:color .2s}
+.nav-menu a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:7px;transition:color .2s;min-height:44px;padding:0 4px}
 .nav-menu a::after{content:'';display:inline-block;width:6px;height:6px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .nav-menu a:hover{color:#4a6e10}
 nav.scrolled .nav-menu a:hover{color:var(--lime)}
-.nav-cta{display:flex;justify-content:flex-end;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.nav-cta{display:flex;justify-content:flex-end;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;flex:none;min-height:44px}
 .nav-arr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--lime);color:var(--ink);border-radius:3px;transition:transform .3s;font-size:14px;line-height:1}
 .nav-cta:hover .nav-arr{transform:translateX(3px)}
 nav.scrolled{background:rgba(15,35,24,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08);transition:background .3s,box-shadow .3s}
@@ -332,7 +332,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
   .proc-section,.stats-band,.test-section,.abt-section,.cta-section,.ctc-section{padding:60px 18px}
   .proc-grid{grid-template-columns:1fr 1fr}
   .stats-band-inner{grid-template-columns:1fr 1fr}
-  .test-grid{grid-template-columns:1fr}
+  .test-grid{grid-template-columns:minmax(0,1fr)}
   .abt-inner,.ctc-inner{grid-template-columns:1fr}
   .abt-visual{display:none}
   .footer-top{grid-template-columns:1fr 1fr}
@@ -342,7 +342,8 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
 }
 @media(max-width:600px){
   .proc-grid{grid-template-columns:1fr}
-  .test-grid{grid-template-columns:1fr}
+  .test-grid{grid-template-columns:minmax(0,1fr)}
+  .test-author{white-space:normal;overflow:visible;text-overflow:clip}
   .footer-top{grid-template-columns:1fr}
   .sol-card-bod{max-height:none}
   .stats-band{min-height:400px}
@@ -577,7 +578,7 @@ EST   Since 2012</pre>
           <p class="sol-card-bod">Every project starts with a 3D design plan — built around your property's unique grade, light and flow — before a single shovel breaks ground.</p>
         </div>
       </div>
-      <div class="sol-card reveal" tabindex="0 reveal-delay-1">
+      <div class="sol-card reveal reveal-delay-1" tabindex="0">
         <div class="sol-card-bg" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025545_b003e5cc-e68f-4fee-b686-c217a5d81eea.png&w=1400&q=82');background-position:50% 50%;background-size:190%"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Hardscaping]</span><div class="sol-arr">→</div></div>
@@ -586,7 +587,7 @@ EST   Since 2012</pre>
           <p class="sol-card-bod">Retaining walls, flagstone patios, pergolas and pathways — built with materials that look better with age and last for decades.</p>
         </div>
       </div>
-      <div class="sol-card reveal" tabindex="0 reveal-delay-2">
+      <div class="sol-card reveal reveal-delay-2" tabindex="0">
         <div class="sol-card-bg" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82');background-position:62% 30%;background-size:230%"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Lawn &amp; Maintenance]</span><div class="sol-arr">→</div></div>
@@ -1225,14 +1226,18 @@ window.addEventListener('scroll', ()=>{
 /* ── Hamburger ── */
 const navHam = document.getElementById('navHam');
 const navMenu = document.querySelector('.nav-menu');
+function closeMenu() {
+  navMenu.classList.remove('open');
+  navHam.setAttribute('aria-expanded', 'false');
+  navHam.setAttribute('aria-label', 'Open menu');
+}
 navHam.addEventListener('click', ()=>{
   const open = navMenu.classList.toggle('open');
   navHam.setAttribute('aria-expanded', open);
+  navHam.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 });
-navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
-  navMenu.classList.remove('open');
-  navHam.setAttribute('aria-expanded', 'false');
-}));
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && navMenu.classList.contains('open')) closeMenu(); });
 
 /* ── Contact form ── */
 const ctcForm = document.getElementById('ctcForm');
