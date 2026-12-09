@@ -176,7 +176,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .sol-card{height:440px;border-radius:12px;overflow:hidden;position:relative;background:var(--ink);color:#fff;cursor:pointer}
 .sol-card-bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .sol-card:hover .sol-card-bg{transform:scale(1.07)}
-.sol-card-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,15,.45),transparent 35%,transparent 55%,rgba(10,25,15,.78))}
+.sol-card-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,15,.72) 0%,rgba(10,25,15,.30) 30%,transparent 50%,transparent 55%,rgba(10,25,15,.85) 100%)}
 .sol-card-top{position:absolute;top:0;left:0;right:0;padding:18px;display:flex;justify-content:space-between;align-items:center}
 .sol-card-top span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .sol-arr{width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px;transition:transform .3s}
@@ -185,8 +185,8 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .sol-card-bot h3{font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.05}
 .sol-card-bod{font-size:13.5px;line-height:1.5;max-height:0;overflow:hidden;transition:max-height .6s;margin-top:8px;opacity:.85}
 .sol-card:hover .sol-card-bod,.sol-card:focus .sol-card-bod,.sol-card:focus-within .sol-card-bod{max-height:80px}
-.sol-card-link{display:flex;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);text-decoration:none;max-height:0;overflow:hidden;transition:max-height .6s;padding:14px 0}
-.sol-card:hover .sol-card-link,.sol-card:focus-within .sol-card-link{max-height:68px}
+.sol-card-link{display:block;line-height:44px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);text-decoration:none;max-height:0;overflow:hidden;transition:max-height .6s}
+.sol-card:hover .sol-card-link,.sol-card:focus-within .sol-card-link{max-height:60px}
 .sol-card-link:focus-visible{outline:2px solid #0f2318;outline-offset:2px;box-shadow:0 0 0 4px var(--lime)}
 
 /* ── BELOW-FOLD SHARED ── */
@@ -233,7 +233,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .abt-pause:hover{background:rgba(15,35,24,.92)}
 .abt-tile{border-radius:12px;overflow:hidden;position:relative;background:#c8d8c0}
 .abt-tile-tall{grid-row:span 2}
-.abt-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abt-tile video,.abt-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .abt-badge{background:var(--lime);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 .abt-badge-num{font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
 .abt-badge-label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;color:var(--ink2);opacity:.8}
@@ -394,8 +394,8 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
 <section id="story">
   <noscript>
     <div style="height:100vh;background:#1a3023;position:relative;overflow:hidden">
-      <img src="https://images.pexels.com/photos/36777962/pexels-photo-36777962.jpeg?auto=compress&cs=tinysrgb&w=2400&q=88"
-        style="width:100%;height:100%;object-fit:cover" alt="Luxury residential garden — Verdant Landscaping Cedar Hill">
+      <img src="https://images.pexels.com/photos/1251598/pexels-photo-1251598.jpeg?auto=compress&cs=tinysrgb&w=2400&q=88"
+        style="width:100%;height:100%;object-fit:cover" alt="Lush garden landscape — Verdant Landscaping Cedar Hill">
       <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px">
         <span style="font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;background:var(--lime);color:var(--ink);padding:4px 10px;border-radius:3px">Luxury Landscaping</span>
         <h1 style="font-size:clamp(44px,6vw,96px);font-weight:500;letter-spacing:-.045em;line-height:.92;color:#fff;text-shadow:0 2px 32px rgba(5,20,10,.65),0 1px 8px rgba(5,20,10,.45);margin:18px 0 16px">Transform the Land<br>Around You</h1>
@@ -409,8 +409,8 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
     <div class="cam" id="cam">
       <canvas id="cv"></canvas>
       <img class="plate" id="plate"
-        src="https://images.pexels.com/photos/36777962/pexels-photo-36777962.jpeg?auto=compress&cs=tinysrgb&w=2400&q=88"
-        alt="Luxury residential garden">
+        src="https://images.pexels.com/photos/1251598/pexels-photo-1251598.jpeg?auto=compress&cs=tinysrgb&w=2400&q=88"
+        alt="Lush garden landscape">
       <div class="mist-layer"></div>
     </div>
 
@@ -581,7 +581,7 @@ EST   Since 2012</pre>
     </div>
     <div class="sol-cards">
       <div class="sol-card reveal">
-        <div class="sol-card-bg" style="background-image:url('https://images.pexels.com/photos/41351739/pexels-photo-41351739.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 50%;background-size:cover"></div>
+        <div class="sol-card-bg" style="background-image:url('https://images.pexels.com/photos/8091888/pexels-photo-8091888.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 50%;background-size:cover"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Landscape Design]</span><div class="sol-arr">→</div></div>
         <div class="sol-card-bot">
@@ -591,7 +591,7 @@ EST   Since 2012</pre>
         </div>
       </div>
       <div class="sol-card reveal reveal-delay-1">
-        <div class="sol-card-bg" style="background-image:url('https://images.pexels.com/photos/12421426/pexels-photo-12421426.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 50%;background-size:cover"></div>
+        <div class="sol-card-bg" style="background-image:url('https://images.pexels.com/photos/37785078/pexels-photo-37785078.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 50%;background-size:cover"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Hardscaping]</span><div class="sol-arr">→</div></div>
         <div class="sol-card-bot">
@@ -625,13 +625,13 @@ EST   Since 2012</pre>
 
       <div class="port-card reveal">
         <div class="port-img">
-          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/8143671/pexels-photo-8143671.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 40%;background-size:cover"></div>
+          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/8583822/pexels-photo-8583822.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 40%;background-size:cover"></div>
           <div class="port-img-ov"></div>
         </div>
         <div class="port-meta">
           <div class="port-scope">Full Transformation</div>
-          <div class="port-name">Riverside Backyard</div>
-          <div class="port-loc">Lakeview Estates · Design + Install</div>
+          <div class="port-name">Backyard Redesign</div>
+          <div class="port-loc">Cedar Hill · Design + Install</div>
         </div>
       </div>
 
@@ -642,20 +642,20 @@ EST   Since 2012</pre>
         </div>
         <div class="port-meta">
           <div class="port-scope">Hardscape + Planting</div>
-          <div class="port-name">Hillcrest Terrace</div>
-          <div class="port-loc">Oak Ridge · Patio, Wall &amp; Native Garden</div>
+          <div class="port-name">Terrace + Native Garden</div>
+          <div class="port-loc">Midlothian · Patio, Wall &amp; Planting</div>
         </div>
       </div>
 
       <div class="port-card reveal reveal-delay-2">
         <div class="port-img">
-          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/8143668/pexels-photo-8143668.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 50%;background-size:cover"></div>
+          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/9354300/pexels-photo-9354300.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 50%;background-size:cover"></div>
           <div class="port-img-ov"></div>
         </div>
         <div class="port-meta">
           <div class="port-scope">Lawn + Seasonal Care</div>
-          <div class="port-name">Cedar Bluff Estate</div>
-          <div class="port-loc">Maplewood · 3-Acre Grounds Program</div>
+          <div class="port-name">Grounds Program</div>
+          <div class="port-loc">DeSoto · 3-Acre Maintenance Plan</div>
         </div>
       </div>
 
@@ -755,18 +755,11 @@ EST   Since 2012</pre>
       <a class="abt-cta" href="#contact">Book a Free Site Walk →</a>
     </div>
     <div class="abt-visual reveal reveal-delay-1">
-      <button class="abt-pause" id="abtPause" aria-label="Pause background videos" aria-pressed="false">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>
-      </button>
       <div class="abt-tile abt-tile-tall">
-        <video autoplay muted loop playsinline preload="none">
-          <source src="https://videos.pexels.com/video-files/9337779/9337779-hd_1920_1080_24fps.mp4" type="video/mp4">
-        </video>
+        <img src="https://images.pexels.com/photos/28672800/pexels-photo-28672800.jpeg?auto=compress&cs=tinysrgb&w=1200&q=85" alt="Landscaping crew at work in a residential garden" loading="lazy">
       </div>
       <div class="abt-tile">
-        <video autoplay muted loop playsinline preload="none">
-          <source src="https://videos.pexels.com/video-files/9337775/9337775-hd_1920_1080_24fps.mp4" type="video/mp4">
-        </video>
+        <img src="https://images.pexels.com/photos/3067709/pexels-photo-3067709.jpeg?auto=compress&cs=tinysrgb&w=900&q=85" alt="Garden planting detail" loading="lazy">
       </div>
       <div class="abt-tile abt-badge">
         <div class="abt-badge-num">24+</div>
