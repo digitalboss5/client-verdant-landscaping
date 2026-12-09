@@ -36,10 +36,11 @@ nav.scrolled .nav-menu a:hover{color:var(--lime)}
 .nav-arr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--lime);color:var(--ink);border-radius:3px;transition:transform .3s;font-size:14px;line-height:1}
 .nav-cta:hover .nav-arr{transform:translateX(3px)}
 nav.scrolled{background:rgba(15,35,24,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08);transition:background .3s,box-shadow .3s}
-nav.scrolled .nav-logo,nav.scrolled .nav-menu a,nav.scrolled .nav-cta{color:#fff}
+nav.scrolled .nav-logo,nav.scrolled .nav-menu a,nav.scrolled .nav-cta,nav.scrolled .nav-ham{color:#fff}
 nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
-.nav-ham{display:none;flex-direction:column;justify-content:space-between;width:24px;height:17px;background:none;border:none;cursor:pointer;padding:0;color:inherit;flex-shrink:0}
+.nav-ham{display:none;flex-direction:column;justify-content:space-between;width:24px;height:17px;background:none;border:none;cursor:pointer;padding:13px 10px;margin:-13px -10px;color:inherit;flex-shrink:0}
 .nav-ham span{display:block;height:1.5px;background:currentColor;border-radius:1px;transition:transform .28s,opacity .28s}
+.nav-cta-short{display:none}
 .nav-ham[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
 .nav-ham[aria-expanded=true] span:nth-child(2){opacity:0}
 .nav-ham[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
@@ -111,7 +112,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 
 /* ── VISION ── */
 .vision{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,90vw);text-align:center}
-.vision h2{font-weight:500;font-size:clamp(32px,4vw,60px);line-height:1;letter-spacing:-.04em;margin:18px 0 20px;text-shadow:0 2px 40px rgba(5,20,10,.55),0 1px 3px rgba(5,20,10,.3);text-wrap:balance;position:relative;isolation:isolate;width:fit-content;margin-inline:auto}
+.vision h2{font-weight:500;font-size:clamp(32px,4vw,60px);line-height:1;letter-spacing:-.04em;margin:18px 0 20px;color:#fff;text-shadow:0 2px 32px rgba(5,20,10,.65),0 1px 8px rgba(5,20,10,.45);text-wrap:balance;position:relative;isolation:isolate;width:fit-content;margin-inline:auto}
 .vision h2::before{content:"";position:absolute;inset:-0.35em -0.6em;z-index:-1;background:radial-gradient(ellipse at center,rgba(10,30,18,.55) 0%,rgba(10,30,18,.35) 55%,rgba(10,30,18,0) 80%);filter:blur(14px);pointer-events:none}
 .vision h2 span{display:inline-block}
 .vision p{font-size:16px;line-height:1.45;text-shadow:0 1px 14px rgba(5,20,10,.7)}
@@ -178,7 +179,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .sol-card-bot{position:absolute;bottom:0;left:0;right:0;padding:18px}
 .sol-card-bot h3{font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.05}
 .sol-card-bod{font-size:13.5px;line-height:1.5;max-height:0;overflow:hidden;transition:max-height .6s;margin-top:8px;opacity:.85}
-.sol-card:hover .sol-card-bod{max-height:80px}
+.sol-card:hover .sol-card-bod,.sol-card:focus-within .sol-card-bod{max-height:80px}
 
 /* ── BELOW-FOLD SHARED ── */
 .sec-wrap{max-width:1200px;margin:0 auto}
@@ -197,20 +198,20 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .proc-connector{display:none}
 
 /* ── STATS BAND ── */
-.stats-band{background:var(--ink);padding:90px 34px;color:#fff}
+.stats-band{background:var(--ink);padding:160px 34px;color:#fff}
 .stats-band-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1)}
 .band-stat{padding:28px 0 0}
 .band-num{font-size:52px;font-weight:500;letter-spacing:-.04em;line-height:1;color:#fff}
 .band-label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:8px}
 
 /* ── TESTIMONIALS ── */
-.test-section{background:#fff;padding:90px 34px}
+.test-section{background:#f5f7f4;padding:90px 34px}
 .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
 .test-card{background:#f5f7f4;border-radius:14px;padding:28px;border:1px solid #dde6df;box-shadow:0 2px 16px rgba(15,35,24,.09);transition:box-shadow .3s}
 .test-card:hover{box-shadow:0 8px 28px rgba(15,35,24,.07)}
 .test-stars{color:#4a6e10;font-size:18px;margin-bottom:16px;letter-spacing:3px}
 .test-quote{font-size:15.5px;line-height:1.65;color:var(--ink);margin-bottom:20px}
-.test-author{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4a5a4f}
+.test-author{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4a5a4f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ── ABOUT ── */
 .abt-section{background:#f5f7f4;padding:90px 34px}
@@ -308,6 +309,9 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
   .nav-menu a{font-size:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
   .nav-ham{display:flex}
   .nav-cta{min-height:44px}
+  .nav-cta-full{display:none}
+  .nav-cta-short{display:inline}
+  .nav-menu a::after{display:none}
   .hud{display:none}
   .caption{display:none}
   .hint{display:none}
@@ -360,7 +364,8 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
     <a href="#contact">Contact</a>
   </div>
   <a class="nav-cta" href="#contact">
-    Book a Free Site Walk
+    <span class="nav-cta-full">Book a Free Site Walk</span>
+    <span class="nav-cta-short" aria-hidden="true">Book</span>
     <span class="nav-arr">›</span>
   </a>
   <button class="nav-ham" id="navHam" aria-label="Open menu" aria-expanded="false">
@@ -559,7 +564,7 @@ EST   Since 2012</pre>
       <p>From the first sketch to the final stone, we design and build landscapes that endure — and evolve beautifully with every season.</p>
     </div>
     <div class="sol-cards">
-      <div class="sol-card reveal">
+      <div class="sol-card reveal" tabindex="0">
         <div class="sol-card-bg" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82');background-position:22% 70%;background-size:260%"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Landscape Design]</span><div class="sol-arr">→</div></div>
@@ -568,7 +573,7 @@ EST   Since 2012</pre>
           <p class="sol-card-bod">Every project starts with a 3D design plan — built around your property's unique grade, light and flow — before a single shovel breaks ground.</p>
         </div>
       </div>
-      <div class="sol-card reveal reveal-delay-1">
+      <div class="sol-card reveal" tabindex="0 reveal-delay-1">
         <div class="sol-card-bg" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025545_b003e5cc-e68f-4fee-b686-c217a5d81eea.png&w=1400&q=82');background-position:50% 50%;background-size:190%"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Hardscaping]</span><div class="sol-arr">→</div></div>
@@ -577,7 +582,7 @@ EST   Since 2012</pre>
           <p class="sol-card-bod">Retaining walls, flagstone patios, pergolas and pathways — built with materials that look better with age and last for decades.</p>
         </div>
       </div>
-      <div class="sol-card reveal reveal-delay-2">
+      <div class="sol-card reveal" tabindex="0 reveal-delay-2">
         <div class="sol-card-bg" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82');background-position:62% 30%;background-size:230%"></div>
         <div class="sol-card-ov"></div>
         <div class="sol-card-top"><span>[Lawn &amp; Maintenance]</span><div class="sol-arr">→</div></div>
@@ -837,6 +842,7 @@ EST   Since 2012</pre>
         <h3>We've got your request!</h3>
         <p>Someone from our team will reach out within 24 hours to schedule your free on-site consultation.</p>
       </div>
+      <p class="form-error" id="formError" role="alert" aria-live="assertive" style="display:none;color:#b91c1c;font-size:14px;margin-top:12px;text-align:center">Something went wrong — please try again or call <a href="tel:9728472200" style="color:inherit;text-decoration:underline">(972) 847-2200</a>.</p>
     </div>
   </div>
 </section>
@@ -1013,19 +1019,24 @@ window.addEventListener('mousemove', e => {
   my = e.clientY/window.innerHeight - .5;
 });
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
+if (reducedMotion.matches) {
+  document.querySelectorAll('.abt-tile video').forEach(v=>{ v.pause(); });
+}
 function raf(ts) {
-  if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    requestAnimationFrame(raf); return;
-  }
+  const rm = reducedMotion.matches;
   const dt = Math.min(ts - lastT, 64);
   lastT = ts;
   const rect = story.getBoundingClientRect();
   p = clamp(-rect.top / (story.offsetHeight - window.innerHeight));
-  const lam = 1 - Math.pow(.86, dt/16.7);
-  sp += (p - sp) * lam;
-  if (Math.abs(p - sp) < .0002) sp = p;
-  sx += (mx - sx) * .06;
-  sy += (my - sy) * .06;
+  if (rm) { sp = p; sx = 0; sy = 0; }
+  else {
+    const lam = 1 - Math.pow(.86, dt/16.7);
+    sp += (p - sp) * lam;
+    if (Math.abs(p - sp) < .0002) sp = p;
+    sx += (mx - sx) * .06;
+    sy += (my - sy) * .06;
+  }
 
   /* Video scrub */
   const vp = ease(seg(sp, .05, .70));
@@ -1222,11 +1233,13 @@ navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
 /* ── Contact form ── */
 const ctcForm = document.getElementById('ctcForm');
 const formSuccess = document.getElementById('formSuccess');
+const formError = document.getElementById('formError');
 ctcForm.addEventListener('submit', async e=>{
   e.preventDefault();
   const btn = ctcForm.querySelector('.form-submit');
   btn.disabled = true;
   btn.textContent = 'Sending…';
+  formError.style.display = 'none';
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
       method:'POST', headers:{'Accept':'application/json'},
@@ -1239,10 +1252,12 @@ ctcForm.addEventListener('submit', async e=>{
     } else {
       btn.disabled = false;
       btn.textContent = 'Book My Free Site Walk →';
+      formError.style.display = 'block';
     }
   } catch {
     btn.disabled = false;
     btn.textContent = 'Book My Free Site Walk →';
+    formError.style.display = 'block';
   }
 });
 
