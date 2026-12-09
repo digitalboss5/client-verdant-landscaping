@@ -1067,7 +1067,7 @@ function raf(ts) {
   if (NF) {
     want = Math.round(vp * (NF-1));
     drawWant();
-    const ho = !firstGood ? 0 : shown === 0 ? seg(sp, .06, .105) : 1;
+    const ho = !firstGood ? 0 : seg(sp, .06, .105);
     plate.style.opacity = 1 - ho;
     const camT = `translate3d(${-sx*18}px,${-sy*12 + (1-vp)*window.innerHeight*.06}px,0) scale(${1+.02*(1-vp)})`;
     camEl.style.transform = camT;
