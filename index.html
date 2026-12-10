@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verdant Landscaping — Transform the Land Around You</title>
+<title>Verdant Landscaping — Premium Outdoor Design · Cedar Hill, TX</title>
+<meta name="description" content="Verdant Landscaping designs and installs custom outdoor spaces for homeowners in Cedar Hill and the southwest Dallas suburbs. 3D design plans, hardscaping, lawn care programs. Book a free site walk.">
+<meta property="og:title" content="Verdant Landscaping — Premium Outdoor Design · Cedar Hill, TX">
+<meta property="og:description" content="Custom landscapes built by hand in Cedar Hill and the southwest Dallas suburbs. Book a free site walk.">
+<meta property="og:image" content="https://images.pexels.com/photos/1251598/pexels-photo-1251598.jpeg?auto=compress&cs=tinysrgb&w=1200&q=85">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%230f2318'/%3E%3Cpath d='M16 8c-4 4-5 9-1 16 1-5 4-9 8-11-3 0-5 1-7 3 0-3 0-5 0-8z' fill='%23c6f35c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,8 +37,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-co
 .nav-logo svg{width:26px;height:26px;flex-shrink:0}
 .nav-menu{display:flex;gap:30px}
 .nav-menu a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:7px;transition:color .2s;min-height:44px;padding:0 4px}
-.nav-menu a::after{content:'';display:inline-block;width:6px;height:6px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-.nav-menu a:hover{color:#4a6e10}
+.nav-menu a:hover{color:var(--lime)}
 nav.scrolled .nav-menu a:hover{color:var(--lime)}
 .nav-cta{display:flex;justify-content:flex-end;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;flex:none;min-height:44px;width:max-content;justify-self:end}
 .nav-arr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--lime);color:var(--ink);border-radius:3px;transition:transform .3s;font-size:14px;line-height:1}
@@ -49,7 +54,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 :focus-visible{outline:2px solid #0f2318;outline-offset:3px;box-shadow:0 0 0 4px var(--lime)}
 .cta-section :focus-visible,.stats-band :focus-visible,footer :focus-visible,nav.scrolled :focus-visible{outline-color:#fff}
 .cta-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #0f2318,0 0 0 5px #fff}
-.skip-link{position:absolute;left:-9999px;top:6px;z-index:200;background:var(--lime);color:var(--ink);padding:8px 16px;border-radius:4px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.skip-link{position:absolute;left:-9999px;top:6px;z-index:200;background:var(--lime);color:var(--ink);padding:0 16px;border-radius:4px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
 .skip-link:focus{left:6px}
 
 /* ── STORY ── */
@@ -70,12 +75,15 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .prog-bar{width:100%;height:100%;background:var(--lime2);transform-origin:left;transform:scaleX(0);border-radius:2px}
 @keyframes bob{from{transform:translateY(-1.2%) rotate(-1.2deg)}to{transform:translateY(1.6%) rotate(1.4deg)}}
 
+/* ── STORY VEIL (persistent contrast vignette across all story layers) ── */
+.story-veil{position:absolute;inset:0;background:radial-gradient(ellipse 100% 100% at 50% 50%,rgba(5,20,10,.2) 0%,rgba(5,20,10,.5) 100%);pointer-events:none;z-index:1}
+
 /* ── HERO SCRIM ── */
 .hero-scrim{position:absolute;left:0;right:0;top:0;height:88vh;background:linear-gradient(180deg,rgba(5,20,10,.38) 0%,rgba(5,20,10,.54) 35%,rgba(5,20,10,.64) 62%,rgba(5,20,10,.30) 82%,transparent 100%);pointer-events:none}
 
 /* ── HERO COPY ── */
 .hero-copy{position:absolute;left:0;right:0;text-align:center;top:30vh}
-.hero-copy h1{font-weight:500;line-height:.92;letter-spacing:-.045em;margin-top:18px;color:#fff;font-size:clamp(44px,6vw,96px);text-shadow:0 2px 32px rgba(5,20,10,.65),0 1px 8px rgba(5,20,10,.45);position:relative;isolation:isolate;width:fit-content;margin-inline:auto}
+.hero-copy h1{font-weight:500;line-height:.92;letter-spacing:-.045em;margin-top:18px;color:#fff;font-size:clamp(34px,8.5vw,96px);text-shadow:0 2px 32px rgba(5,20,10,.65),0 1px 8px rgba(5,20,10,.45);position:relative;isolation:isolate;width:fit-content;margin-inline:auto}
 .hero-copy h1::before{content:"";position:absolute;inset:-0.35em -0.6em;z-index:-1;background:radial-gradient(ellipse at center,rgba(10,30,18,.55) 0%,rgba(10,30,18,.35) 55%,rgba(10,30,18,0) 80%);filter:blur(12px);pointer-events:none}
 .hero-line{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
 .hero-line span{display:block;transform:translateY(105%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
@@ -206,7 +214,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .proc-connector{display:none}
 
 /* ── STATS BAND ── */
-.stats-band{background:var(--ink);padding:160px 34px;color:#fff}
+.stats-band{background:var(--ink);padding:80px 34px;color:#fff}
 .stats-band-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1)}
 .band-stat{padding:28px 0 0}
 .band-num{font-size:52px;font-weight:500;letter-spacing:-.04em;line-height:1;color:#fff}
@@ -350,6 +358,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
   .cta-features{gap:20px}
   .footer-col ul li a{padding:6px 0;display:block}
 }
+@media(max-width:420px){.feats{display:none}}
 @media(max-width:600px){
   .proc-grid{grid-template-columns:1fr}
   .test-grid{grid-template-columns:minmax(0,1fr)}
@@ -366,7 +375,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
 
 <!-- ── NAV ── -->
 <nav>
-  <a class="nav-logo" href="#">
+  <a class="nav-logo" href="#main">
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <path d="M16 2l12 7v14l-12 7-12-7V9z" fill="currentColor"/>
       <path d="M16 8c-4 4-5 9-1 16 1-5 4-9 8-11-3 0-5 1-7 3 0-3 0-5 0-8z" fill="#c6f35c"/>
@@ -405,10 +414,13 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
   </noscript>
   <div class="stage">
 
+    <!-- Persistent contrast veil -->
+    <div class="story-veil" aria-hidden="true"></div>
+
     <!-- Camera layer -->
     <div class="cam" id="cam">
       <canvas id="cv"></canvas>
-      <img class="plate" id="plate"
+      <img class="plate" id="plate" fetchpriority="high"
         src="https://images.pexels.com/photos/1251598/pexels-photo-1251598.jpeg?auto=compress&cs=tinysrgb&w=2400&q=88"
         alt="Lush garden landscape">
       <div class="mist-layer"></div>
@@ -436,7 +448,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
           <span class="hero-line"><span style="animation-delay:.08s">Around You</span></span>
         </h1>
         <div class="hero-panel">
-          <p class="hero-sub">Premium outdoor design for the Cedar Hill Metro, since 2012.</p>
+          <p class="hero-sub">Premium outdoor design for Cedar Hill and the southwest Dallas suburbs, since 2012.</p>
           <div class="hero-proof">
             <span class="hero-proof-stars">★★★★★</span>
             <span class="hero-proof-item">340+ five-star reviews</span>
@@ -459,7 +471,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
         <div class="hud-frame">
           <pre>ZONE  Cedar Hill, TX
 TYPE  Luxury Design
-EST   Since 2012</pre>
+EST   2012</pre>
         </div>
       </div>
       <div class="caption" id="caption">Custom design. Precision installation.<br>Lasting results, season after season.</div>
@@ -509,12 +521,12 @@ EST   Since 2012</pre>
     <!-- L4: Station -->
     <div class="layer" id="l4">
       <div class="cred" id="cred">
-        <div class="cred-tag">✕ Project 07 · Cedar Bluff Estate</div>
+        <div class="cred-tag"><span aria-hidden="true">✕</span> Residential Project</div>
         <h3>Where science meets<br>the art of the outdoors</h3>
       </div>
       <div class="carbon-card" id="ccard">
         <h4>Project Health<br>Index</h4>
-        <div class="carbon-note">Cedar Bluff Estate · 12 months</div>
+        <div class="carbon-note">Completed Project · 12 months</div>
         <div class="carbon-num-row">
           <span class="carbon-big"><span id="cnum">0</span></span>
           <span class="carbon-unit"> / 100</span>
@@ -631,7 +643,7 @@ EST   Since 2012</pre>
         <div class="port-meta">
           <div class="port-scope">Full Transformation</div>
           <div class="port-name">Backyard Redesign</div>
-          <div class="port-loc">Cedar Hill · Design + Install</div>
+          <div class="port-loc">Design + Install</div>
         </div>
       </div>
 
@@ -643,19 +655,19 @@ EST   Since 2012</pre>
         <div class="port-meta">
           <div class="port-scope">Hardscape + Planting</div>
           <div class="port-name">Terrace + Native Garden</div>
-          <div class="port-loc">Midlothian · Patio, Wall &amp; Planting</div>
+          <div class="port-loc">Patio, Wall &amp; Planting</div>
         </div>
       </div>
 
       <div class="port-card reveal reveal-delay-2">
         <div class="port-img">
-          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/9354300/pexels-photo-9354300.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 50%;background-size:cover"></div>
+          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/9029162/pexels-photo-9029162.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 40%;background-size:cover"></div>
           <div class="port-img-ov"></div>
         </div>
         <div class="port-meta">
           <div class="port-scope">Lawn + Seasonal Care</div>
           <div class="port-name">Grounds Program</div>
-          <div class="port-loc">DeSoto · 3-Acre Maintenance Plan</div>
+          <div class="port-loc">3-Acre Maintenance Program</div>
         </div>
       </div>
 
@@ -684,7 +696,7 @@ EST   Since 2012</pre>
       <div class="proc-card reveal reveal-delay-2">
         <div class="proc-num">03</div>
         <h3>Professional Installation</h3>
-        <p>Our licensed crews install everything to plan. Clean, precise and on schedule — with zero guesswork on your end.</p>
+        <p>Our installation crews build everything to plan. Clean, precise and on schedule — with zero guesswork on your end.</p>
       </div>
       <div class="proc-card reveal reveal-delay-3">
         <div class="proc-num">04</div>
@@ -728,17 +740,17 @@ EST   Since 2012</pre>
       <div class="test-card reveal">
         <div class="test-stars">★★★★★</div>
         <p class="test-quote">"Verdant completely transformed our backyard. The 3D design made it easy to visualize, and the crew was immaculate. It looks like a resort back there now."</p>
-        <div class="test-author">Marcus &amp; Jennifer T. — Lakeview Drive</div>
+        <div class="test-author">Marcus &amp; Jennifer — Cedar Hill</div>
       </div>
       <div class="test-card reveal reveal-delay-1">
         <div class="test-stars">★★★★★</div>
         <p class="test-quote">"We've had landscapers before, but nothing like this. They graded the entire slope, installed a retaining wall, and planted native species. Zero runoff issues since."</p>
-        <div class="test-author">David K. — Hillcrest Property</div>
+        <div class="test-author">David — Southwest Dallas Area</div>
       </div>
       <div class="test-card reveal reveal-delay-2">
         <div class="test-stars">★★★★★</div>
         <p class="test-quote">"The maintenance program is worth every penny. I never think about the lawn anymore — it's just always perfect. Best investment we've made in the house."</p>
-        <div class="test-author">Sarah L. — Oak Ridge Residence</div>
+        <div class="test-author">Sarah — DeSoto</div>
       </div>
     </div>
   </div>
@@ -756,7 +768,7 @@ EST   Since 2012</pre>
     </div>
     <div class="abt-visual reveal reveal-delay-1">
       <div class="abt-tile abt-tile-tall">
-        <img src="https://images.pexels.com/photos/28672800/pexels-photo-28672800.jpeg?auto=compress&cs=tinysrgb&w=1200&q=85" alt="Landscaping crew at work in a residential garden" loading="lazy">
+        <img src="https://images.pexels.com/photos/30467599/pexels-photo-30467599.jpeg?auto=compress&cs=tinysrgb&w=1200&q=85" alt="Verdant landscaping crew working in a residential garden" loading="lazy">
       </div>
       <div class="abt-tile">
         <img src="https://images.pexels.com/photos/3067709/pexels-photo-3067709.jpeg?auto=compress&cs=tinysrgb&w=900&q=85" alt="Garden planting detail" loading="lazy">
@@ -783,7 +795,7 @@ EST   Since 2012</pre>
       <div class="cta-feat"><div class="cta-dot"></div>No obligation estimate</div>
       <div class="cta-feat"><div class="cta-dot"></div>Financing available</div>
       <div class="cta-feat"><div class="cta-dot"></div>Licensed &amp; insured</div>
-      <div class="cta-feat"><div class="cta-dot"></div>Satisfaction guaranteed</div>
+      <div class="cta-feat"><div class="cta-dot"></div>No surprises, guaranteed</div>
     </div>
   </div>
 </section>
@@ -892,8 +904,7 @@ EST   Since 2012</pre>
         <ul>
           <li><a href="#about">About Us</a></li>
           <li><a href="#process">Our Process</a></li>
-          <li><a href="#">Portfolio</a></li>
-          <li><a href="#">Careers</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -902,7 +913,7 @@ EST   Since 2012</pre>
           <li><a href="#contact">Book a Free Site Walk</a></li>
           <li><a href="tel:9728472200">(972) 847-2200</a></li>
           <li><a href="mailto:hello@verdantlandscaping.com">Email Us</a></li>
-          <li><a href="#">Service Area</a></li>
+          <li><a href="#contact">Service Area</a></li>
         </ul>
       </div>
     </div>
@@ -919,15 +930,16 @@ const FPS = 24;
 const vid = document.getElementById('push');
 const cv  = document.getElementById('cv');
 const ctx = cv.getContext('2d');
+ctx.imageSmoothingQuality = 'high';
 let NF = 0, frames = [], want = 0, shown = -1, busy = false, firstGood = false;
 const grabCv = document.createElement('canvas');
 const grabCtx = grabCv.getContext('2d');
-grabCv.width = 1600; grabCv.height = 900;
 
 function resizeCv() {
   const dpr = Math.min(devicePixelRatio, 2);
   cv.width  = cv.clientWidth  * dpr;
   cv.height = cv.clientHeight * dpr;
+  ctx.imageSmoothingQuality = 'high';
 }
 window.addEventListener('resize', resizeCv);
 resizeCv();
@@ -959,15 +971,17 @@ function drawWant() {
 }
 
 function grabFrame(i, q) {
-  grabCtx.drawImage(vid, 0, 0, 1600, 900);
+  grabCtx.drawImage(vid, 0, 0, grabCv.width, grabCv.height);
   grabCv.toBlob(blob => {
     if (blob) { frames[i] = blob; if (i === want) drawWant(); }
-  }, 'image/jpeg', q || 0.86);
+  }, 'image/jpeg', q || 0.92);
 }
 
 function initVideo() {
   NF = Math.max(2, Math.round(vid.duration * FPS));
   frames = new Array(NF);
+  grabCv.width  = vid.videoWidth  || 1920;
+  grabCv.height = vid.videoHeight || 1080;
   if ('requestVideoFrameCallback' in vid) {
     function onFrame(_, meta) {
       const i = Math.min(NF-1, Math.round(meta.mediaTime * FPS));
