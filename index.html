@@ -111,8 +111,8 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .hud-frame{padding:8px 10px;border:1px solid rgba(15,35,24,.18);background:rgba(245,247,244,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:6px}
 
 /* ── CAPTION / HINT ── */
-.caption{position:absolute;left:34px;bottom:34px;padding-left:16px;border-left:2px solid var(--lime);font-family:var(--mono);font-size:12px;line-height:1.75;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2)}
-.hint{position:absolute;right:34px;bottom:36px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink2);display:flex;align-items:center;gap:10px}
+.caption{position:absolute;left:34px;bottom:34px;padding-left:16px;border-left:2px solid var(--lime);font-family:var(--mono);font-size:12px;line-height:1.75;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.hint{position:absolute;right:34px;bottom:36px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:10px}
 .hint-ring{width:20px;height:20px;border:1.3px solid var(--ink2);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
 
@@ -151,7 +151,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 /* ── STATION ── */
 .cred{position:absolute;left:34px;top:13vh;max-width:380px}
 .cred-tag{display:flex;width:max-content;font-family:var(--mono);font-size:12px;padding:4px 8px;border-radius:3px;background:var(--lime);color:var(--ink);margin-bottom:10px}
-.cred h3{font-weight:500;font-size:22px;line-height:1.08;letter-spacing:-.025em;text-shadow:0 0 24px rgba(255,255,255,.8)}
+.cred h3{font-weight:500;font-size:22px;line-height:1.08;letter-spacing:-.025em;color:#fff;display:inline-block;background:rgba(5,20,10,.68);padding:10px 14px;border-radius:6px;margin-top:6px}
 .carbon-card{position:absolute;left:38%;top:38vh;width:250px;padding:18px;border-radius:10px;background:rgba(28,52,36,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.2);color:#fff}
 .carbon-card h4{font-size:15px;font-weight:500;line-height:1.2}
 .carbon-note{font-family:var(--mono);font-size:12px;opacity:.7;margin-top:4px}
@@ -215,7 +215,7 @@ nav.scrolled .nav-arr{background:var(--lime);color:var(--ink)}
 .proc-connector{display:none}
 
 /* ── STATS BAND ── */
-.stats-band{background:var(--ink);padding:135px 34px;color:#fff}
+.stats-band{background:var(--ink);padding:148px 34px;color:#fff}
 .stats-band-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1)}
 .band-stat{padding:28px 0 0}
 .band-num{font-size:52px;font-weight:500;letter-spacing:-.04em;line-height:1;color:#fff}
@@ -300,7 +300,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
 .port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
 .port-card{border-radius:12px;overflow:hidden;background:var(--ink);cursor:pointer}
 .port-img{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--ink2)}
-.port-img-bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.port-img-bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);width:100%;height:100%;object-fit:cover}
 .port-card:hover .port-img-bg{transform:scale(1.06)}
 .port-img-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,25,15,.55),transparent 50%)}
 .port-meta{padding:18px 20px 22px;border-top:1px solid rgba(255,255,255,.07)}
@@ -343,10 +343,11 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
   .feats{right:18px;bottom:6vh;top:auto;width:45vw;font-size:9.5px}
   .feat-arr{display:none}
   #sol{padding:50px 18px 70px}
-  .sol-cards{grid-template-columns:1fr}
+  .sol-cards{grid-template-columns:1fr 1fr}
   .sol-card{height:340px}
   .port-section{padding:60px 18px}
-  .port-grid{grid-template-columns:1fr}
+  .port-grid{grid-template-columns:1fr 1fr}
+  .stats-band{padding:110px 18px}
   .hero-panel{padding:14px 18px 18px;max-width:calc(100vw - 36px)}
   .proc-section,.stats-band,.test-section,.abt-section,.cta-section,.ctc-section{padding:60px 18px}
   .proc-grid{grid-template-columns:1fr 1fr}
@@ -359,6 +360,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
   .cta-features{gap:20px}
   .footer-col ul li a{padding:6px 0;display:block}
 }
+@media(max-width:700px){.sol-cards{grid-template-columns:1fr}.port-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.feats{display:none}}
 @media(hover:none){
   .sol-card-bod{max-height:80px}
@@ -394,7 +396,7 @@ footer{background:var(--ink);color:#fff;padding:60px 34px 28px}
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </div>
-  <a class="nav-cta" href="#contact">
+  <a class="nav-cta" href="#contact" aria-label="Book a free site walk">
     <span class="nav-cta-full">Book a Free Site Walk</span>
     <span class="nav-cta-short" aria-hidden="true">Book</span>
     <span class="nav-arr">›</span>
@@ -505,6 +507,7 @@ EST   2012</pre>
 
     <!-- L3: Accounting + hotspots -->
     <div class="layer" id="l3">
+      <div style="position:absolute;right:34px;top:8vh;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,248,245,.6);pointer-events:none" aria-hidden="true">Example readings</div>
       <div class="acct" id="acct"></div>
       <div class="spot" id="sp0" style="left:12%;top:58%">
         <div class="spot-dot"><div class="spot-plus"></div></div>
@@ -527,13 +530,13 @@ EST   2012</pre>
     <!-- L4: Station -->
     <div class="layer" id="l4">
       <div class="cred" id="cred">
-        <div class="cred-tag"><span aria-hidden="true">✕</span> Residential Project</div>
+        <div class="cred-tag">How we measure</div>
         <h3>Where science meets<br>the art of the outdoors</h3>
       </div>
       <div class="carbon-card" id="ccard">
-        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:6px">Illustrative example</div>
+        <div style="font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.88;margin-bottom:6px">Illustrative example</div>
         <h4>Project Health<br>Index</h4>
-        <div class="carbon-note">Completed Project · 12 months</div>
+        <div class="carbon-note">Example · 12-month care plan</div>
         <div class="carbon-num-row">
           <span class="carbon-big"><span id="cnum">0</span></span>
           <span class="carbon-unit"> / 100</span>
@@ -637,14 +640,15 @@ EST   2012</pre>
 <section class="port-section" id="portfolio">
   <div class="sec-wrap">
     <div class="reveal">
-      <div class="sec-eyebrow" style="color:var(--lime)">The standard we set</div>
-      <h2 class="sec-title" style="color:#fff">The craft behind<br>every Verdant project.</h2>
+      <div class="sec-eyebrow" style="color:var(--lime)">Our work</div>
+      <h2 class="sec-title" style="color:#fff">What we build.</h2>
+      <p style="font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:10px">Representative photos · replaced with real project work at launch</p>
     </div>
     <div class="port-grid">
 
       <div class="port-card reveal">
         <div class="port-img">
-          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/8583822/pexels-photo-8583822.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 40%;background-size:cover"></div>
+          <img class="port-img-bg" src="https://images.pexels.com/photos/8583822/pexels-photo-8583822.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82" alt="Residential backyard with outdoor seating and mature trees" loading="lazy" style="object-position:50% 40%">
           <div class="port-img-ov"></div>
         </div>
         <div class="port-meta">
@@ -656,7 +660,7 @@ EST   2012</pre>
 
       <div class="port-card reveal reveal-delay-1">
         <div class="port-img">
-          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/12763046/pexels-photo-12763046.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 50%;background-size:cover"></div>
+          <img class="port-img-bg" src="https://images.pexels.com/photos/12763046/pexels-photo-12763046.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82" alt="Stone retaining wall with green plantings" loading="lazy">
           <div class="port-img-ov"></div>
         </div>
         <div class="port-meta">
@@ -668,7 +672,7 @@ EST   2012</pre>
 
       <div class="port-card reveal reveal-delay-2">
         <div class="port-img">
-          <div class="port-img-bg" style="background-image:url('https://images.pexels.com/photos/9029162/pexels-photo-9029162.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82');background-position:50% 40%;background-size:cover"></div>
+          <img class="port-img-bg" src="https://images.pexels.com/photos/9029162/pexels-photo-9029162.jpeg?auto=compress&cs=tinysrgb&w=1400&q=82" alt="Professional lawn maintenance on a residential property" loading="lazy" style="object-position:50% 40%">
           <div class="port-img-ov"></div>
         </div>
         <div class="port-meta">
@@ -718,19 +722,23 @@ EST   2012</pre>
 <section class="stats-band">
   <div class="stats-band-inner" id="statsBand">
     <div class="band-stat">
-      <div class="band-num" id="bn1">0</div>
+      <div class="band-num" id="bn1" aria-hidden="true">0</div>
+      <span class="sr-only">450+</span>
       <div class="band-label">Projects Transformed</div>
     </div>
     <div class="band-stat">
-      <div class="band-num" id="bn2">0</div>
+      <div class="band-num" id="bn2" aria-hidden="true">0</div>
+      <span class="sr-only">14+</span>
       <div class="band-label">Years of Expertise</div>
     </div>
     <div class="band-stat">
-      <div class="band-num" id="bn3">0</div>
+      <div class="band-num" id="bn3" aria-hidden="true">0</div>
+      <span class="sr-only">340+</span>
       <div class="band-label">Five-Star Reviews</div>
     </div>
     <div class="band-stat">
-      <div class="band-num" id="bn4">0%</div>
+      <div class="band-num" id="bn4" aria-hidden="true">0%</div>
+      <span class="sr-only">97%</span>
       <div class="band-label">Client Retention Rate</div>
     </div>
   </div>
@@ -793,7 +801,7 @@ EST   2012</pre>
   <div class="sec-wrap">
     <span class="chip reveal">Get started today</span>
     <h2 class="reveal">Great landscaping shouldn't wait for a perfect budget.</h2>
-    <p class="reveal">We offer flexible financing through GreenSky — apply in minutes, with plans from 0% interest for qualified homeowners. <small style="opacity:.7;font-size:13px">Subject to credit approval. GreenSky® is a registered trademark. Rates and terms vary.</small></p>
+    <p class="reveal">We offer flexible financing through GreenSky — apply in minutes, with plans from 0% interest for qualified homeowners. <small style="color:rgba(255,255,255,.65);font-size:13px">Subject to credit approval. GreenSky® is a registered trademark. Rates and terms vary.</small></p>
     <a class="cta-btn reveal" href="#contact">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 4l5 4-5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Book a Free Site Walk
@@ -802,7 +810,7 @@ EST   2012</pre>
       <div class="cta-feat"><div class="cta-dot"></div>No obligation estimate</div>
       <div class="cta-feat"><div class="cta-dot"></div>Financing available</div>
       <div class="cta-feat"><div class="cta-dot"></div>Fully insured</div>
-      <div class="cta-feat"><div class="cta-dot"></div>No surprises, guaranteed</div>
+      <div class="cta-feat"><div class="cta-dot"></div>No surprises</div>
     </div>
   </div>
 </section>
@@ -836,18 +844,18 @@ EST   2012</pre>
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <div class="form-row">
           <div class="form-g">
-            <label for="fname">First Name</label>
-            <input type="text" id="fname" name="first_name" autocomplete="given-name" placeholder="James" required>
+            <label for="fname">First Name <span aria-hidden="true" style="color:#b91c1c">*</span></label>
+            <input type="text" id="fname" name="first_name" autocomplete="given-name" placeholder="" required>
           </div>
           <div class="form-g">
-            <label for="lname">Last Name</label>
-            <input type="text" id="lname" name="last_name" autocomplete="family-name" placeholder="Rivera" required>
+            <label for="lname">Last Name <span aria-hidden="true" style="color:#b91c1c">*</span></label>
+            <input type="text" id="lname" name="last_name" autocomplete="family-name" placeholder="" required>
           </div>
         </div>
         <div class="form-row">
           <div class="form-g">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" placeholder="james@email.com" required>
+            <label for="email">Email <span aria-hidden="true" style="color:#b91c1c">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com" required>
           </div>
           <div class="form-g">
             <label for="phone">Phone</label>
@@ -1102,7 +1110,7 @@ function raf(ts) {
   }
 
   /* Hero */
-  const h = seg(sp, .02, .1);
+  const h = seg(sp, .02, .07);
   heroCopy.style.transform = `translate3d(${-sx*10}px,${-h*80-sy*6}px,0) scale(${1+h*.12})`;
   heroCopy.style.filter    = `blur(${h*14}px)`;
   heroCopy.style.opacity   = 1-h;
