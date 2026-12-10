@@ -925,7 +925,7 @@ const grabCtx = grabCv.getContext('2d');
 grabCv.width = 1600; grabCv.height = 900;
 
 function resizeCv() {
-  const dpr = Math.min(devicePixelRatio, 1.5);
+  const dpr = Math.min(devicePixelRatio, 2);
   cv.width  = cv.clientWidth  * dpr;
   cv.height = cv.clientHeight * dpr;
 }
